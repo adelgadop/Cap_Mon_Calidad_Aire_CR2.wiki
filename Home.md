@@ -1,6 +1,63 @@
 # Bienvenido a la práctica de la validación de las simulaciones atmosféricas
-Este es el contexto. Las simulaciones atmosféricas, tanto meteorológicas como químicas, comprendieron el periodo desde el 27 de agosto hasta el 14 de setiembre de 2024. 
+Este es el contexto de São Paulo (San Pablo), Brasil. Tanto meteorológicas como químicas, las simulaciones atmosféricas abarcaron el periodo desde el 27 de agosto hasta el 14 de setiembre de 2024, incluyendo tres días de *spin-up*. Como informaron los medios, en los primeros días de setiembre de 2024 se registraron incendios intensos que afectaron la calidad del aire en São Paulo. 
 
-## Evaluación de las simulaciones meteorológicas para São Paulo
+<img width="500" height="400" alt="image" src="https://github.com/user-attachments/assets/c2a54ef2-b16f-4f40-ada8-3fce1561a052" />
+<img width="500" height="400" alt="image" src="https://github.com/user-attachments/assets/461e7f9b-aa85-47cb-b362-3808a2d021a5" />
 
-## Evaluación de las simulaciones químicas generadas por los modelos WRF-Chem y CMAQ.
+Las concentraciones registradas en las estaciones superaron los estándares de calidad del aire recomendados por la Organización Mundial de la Salud. Dado que este escenario no se había estudiado antes, se empezaron a procesar primero las emisiones sectoriales, excepto las generadas por las quemas. Por ello, probablemente observará simulaciones subestimadas de los contaminantes.
+
+## Emisiones atmosféricas
+Posterior a la configuración espacial del modelo Weather Research and Forecasting (WRF), se crearon los archivos de emisiones mediante el programa `anthro_emiss`, disponible en [WRF-Chem-Preprocessing-Tools](https://github.com/NCAR/WRF-Chem-Preprocessing-Tools/tree/main). Este programa procesó los archivos de emisiones en formato netCDF del inventario global [EDGAR-HTAPv3](https://edgar.jrc.ec.europa.eu/dataset_htap_v3), el cual cubre las emisiones por sectores antrópicos: navíos, aviación, energía, industria, transporte, residencial, residuos y agricultura. El programa requiere un *namelist* [anthro_emiss_CR2.mozcart.inp](https://github.com/adelgadop/Cap_Mon_Calidad_Aire_CR2/blob/main/namelists/anthro_emiss_CR2.mozcart.inp) para extraer la información y adecuarla a la estructura del modelo WRF-Chem y del mecanismo químico (MOZART-GOCART).
+
+```bash
+&CONTROL
+ anthro_dir          = '/p1-sto-amanan/dados_compartilhados/emis/htap_wrfchem_training'
+ wrf_dir             = '/home/alejandro/WRF4.5/test/em_real'
+ src_file_prefix     = 'edgar_HTAPv3_2018_'
+ domains             = 2
+ src_file_suffix     = '.nc'
+ src_names           = 'CO(28)','NOx(30)','SO2(64)','NH3(17)', 'NMVOC(100)',
+                       'PM10(1)','PM2.5(1)'
+ sub_categories      = 'road_exh','road_res'
+ cat_var_prefix      = ''
+ serial_output       = .false.
+ start_output_time   = '2018-04-01_00:00'
+ data_yrs_offset     =  0
+ emissions_zdim_stag = 1
+ emis_map          = 'SO2      -> SO2',
+                     'CO       -> CO',
+                     'NO       -> 0.9*NOx',
+                     'NO2      -> 0.1*NOx',
+                     'NH3      -> NH3',
+                     'C2H4     -> 0.080*NMVOC', 
+                     'C2H6     -> 0.050*NMVOC', 
+                     'C3H6     -> 0.050*NMVOC', 
+                     'C3H8     -> 0.060*NMVOC', 
+                     'BIGALK   -> 0.250*NMVOC',
+                     'MEK      -> 0.030*NMVOC',
+                     'TOLUENE  -> 0.055*NMVOC',
+                     'HCHO     -> 0.070*NMVOC',
+                     'CH3CHO   -> 0.100*NMVOC',
+                     'CH3OH    -> 0.001*NMVOC',
+                     'KET      -> 0.051*NMVOC',
+                     'CH3COCH3 -> 0.020*NMVOC',
+                     'CH3COOH  -> 0.001*NMVOC',
+                     'EC(a)    -> 0.204*PM2.5', !(avi+.09*ind+others+10.0*road_exh+20.0*road_res)',
+                     'OC(a)    -> 0.458*PM2.5', !(avi+.09*ind+others+10.0*road_exh+20.0*road_res)',
+                     'PM_25(a) -> 0.338*PM2.5', !(avi+.09*ind+others+10.0*road_exh+20.0*road_res)',
+                     'PM_10(a) -> 0.700*PM10'
+/
+```
+
+Para el modelo CMAQ, se han corregido las emisiones de MP2.5 del inventario EDGAR-HTAPv3 para São Paulo considerando que el sector transporte contribuye con un 65% frente al sector industrial (10%) en la región metropolitana de São Paulo. A diferencia del procesamiento de emisiones para el modelo WRF-Chem, en CMAQ se consideró una especiación química que incluye isoprenos, benceno y xílenos por sector antrópico. No obstante, siendo este el primer intento de simulación, se recomienda revisar una mejor especiación basada en estudios previos, según el mecanismo disponible en el modelo.
+
+Cabe resaltar que, para ambos modelos, no se incluyeron fuentes de emisión de las quemas, lo cual constituye la principal diferencia respecto de lo observado. Las emisiones asimiladas por el modelo [CMAQv5.5](https://github.com/USEPA/CMAQ) se procesaron con el programa [SMOKE v5.0](https://www.cmascenter.org/smoke/).
+
+Las recomendaciones del libro *Training materials and best practices for chemical weather/Air quality*, capítulo 9 *Model Evaluation* resaltan lo siguiente para la validación de las simulaciones atmosféricas:
+1. Entender la disponibilidad de las observaciones registradas en el área de estudio.
+2. Entender las variables de los archivos de salida del modelo y establecer los protocolos de evaluación y criterios para las especies químicas objeto de estudio.
+3. Seleccionar los métodos de evaluación del modelo, tales como la evaluación espaciotemporal y el programa para facilitar el análisis por parte del investigador.
+
+# Evaluación de las simulaciones meteorológicas para São Paulo
+
+# Evaluación de las simulaciones químicas generadas por los modelos WRF-Chem y CMAQ.
