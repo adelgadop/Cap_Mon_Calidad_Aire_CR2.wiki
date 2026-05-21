@@ -1,8 +1,8 @@
 # Bienvenido a la práctica de la validación de las simulaciones atmosféricas
 Este es el contexto de São Paulo (San Pablo), Brasil. Tanto meteorológicas como químicas, las simulaciones atmosféricas abarcaron el periodo desde el 27 de agosto hasta el 14 de setiembre de 2024, incluyendo tres días de *spin-up*. Como informaron los medios, en los primeros días de setiembre de 2024 se registraron incendios intensos que afectaron la calidad del aire en São Paulo. 
 
-<img width="500" height="400" alt="image" src="https://github.com/user-attachments/assets/c2a54ef2-b16f-4f40-ada8-3fce1561a052" />
-<img width="500" height="400" alt="image" src="https://github.com/user-attachments/assets/461e7f9b-aa85-47cb-b362-3808a2d021a5" />
+<img width="550" height="400" alt="image" src="https://github.com/user-attachments/assets/c2a54ef2-b16f-4f40-ada8-3fce1561a052" />
+<img width="550" height="400" alt="image" src="https://github.com/user-attachments/assets/461e7f9b-aa85-47cb-b362-3808a2d021a5" />
 
 Las concentraciones registradas en las estaciones superaron los estándares de calidad del aire recomendados por la Organización Mundial de la Salud. Dado que este escenario no se había estudiado antes, se empezaron a procesar primero las emisiones sectoriales, excepto las generadas por las quemas. Por ello, probablemente observará simulaciones subestimadas de los contaminantes.
 
