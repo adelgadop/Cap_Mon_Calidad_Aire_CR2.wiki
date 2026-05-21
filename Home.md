@@ -58,13 +58,59 @@ Las recomendaciones del libro *Training materials and best practices for chemica
 2. Entender las variables de los archivos de salida del modelo y establecer los protocolos de evaluación y criterios para las especies químicas objeto de estudio.
 3. Seleccionar los métodos de evaluación del modelo, tales como la evaluación espaciotemporal y el programa para facilitar el análisis por parte del investigador.
 
+## Pasos para correr las rutinas
+Acceder al servidor Leftraru, por ejemplo, en mi caso `ssh -p 4603 -Y student67@leftraru.nlhpc.cl` (importante la **Y**) y, una vez en la terminal, escribir `module load miniconda`, después `conda activate monet`. Por favor, indicar al instructor si todos han clonado el proyecto en sus computadoras y si ya han activado el ambiente de conda (`conda activate monet`). 
+
+Para descargar la práctica escribir en la terminal (línea por línea):
+
+```bash
+git clone https://github.com/adelgadop/Cap_Mon_Calidad_Aire_CR2.git CR2
+cd CR2
+cp -as "/home/courses/student67/CR2/data" .
+```
+El proyecto está organizado de la siguiente manera:
+```
+├── data
+│   ├── cmaqout
+│   ├── geo_d02_roads.shp
+│   └── wrfchemout
+├── figs
+├── namelists
+├── post
+└── scripts
+```
+`data` está reservado para el instructor porque ocupa más espacio por contener las salidas de los modelos WRF-Chem (wrfchemout) y CMAQ (cmaqout). Ustedes tendrán un `data` con los archivos vinculados a la información original ubicada en `/home/courses/student67/CR2/data`. En `figs` se guardarán las figuras generadas al ejecutar las rutinas (scripts). En `namelists` hay algunos archivos clave que usé para configurar los modelos, principalmente los del WRF-Chem. El directorio `post` es la carpeta que almacena la información procesada por las rutinas y genera archivos procesados para que otras rutinas puedan ejecutarse con facilidad.
+
+En el directorio `scripts` se encuentran las rutinas; por favor, ubíquese en él escribiendo en la terminal `cd scripts`. Dentro del directorio encontrará lo siguiente:
+
+```
+scripts
+├── download_CETESB.py     -> Para descargar observaciones de las estaciones de la CETESB
+├── map_domain_salem.py    -> Para crear una figura del dominio del modelo usando el paquete salem de Python
+├── metsim.py              -> Para procesar el archivo meteorológico original de la estación Mirante 
+├── plot_aq_modelos.py     -> Para crear figuras de series temporales que comparan las simulaciones con observaciones
+├── plotcmaq.py            -> Funciones para procesar salidas del modelo CMAQ
+├── plot_maps.py           -> Crea mapas de concentración usando las salidas del CMAQ y WRF-Chem
+├── plot_met.py            -> Crea la figura de las variables meteorológicas comparadas con las observaciones
+├── plotwrf.py             -> Contiene funciones para procesar las salidas del modelo WRF-Chem
+├── qualar.py              -> Contiene funciones para descargar las observaciones del CETESB
+├── run_combine_CR2.csh    -> Para preprocesar los archivos de salida del CMAQ
+├── run_mcip_cmaq_CR2.csh  -> Rutina de CMAQ que preprocesa archivos meteorológicos del WRF para el CMAQ
+├── run_writesite_CR2.csh  -> Rutina de CMAQ que sirve para extraer simulaciones según ubicación de las estaciones
+└── stats.py               -> Rutina de Python para calcular métricas estadísticas
+```
+
 # Evaluación de las simulaciones meteorológicas para São Paulo
 Antes de evaluar las simulaciones de todas las estaciones con registros disponibles, conviene preguntarse si la estación cumple con los protocolos de instalación de la Organización Meteorológica Mundial (OMM) para su ubicación. En el área de dominio del modelo tenemos la estación del Instituto Meteorológico (INMET), llamada São Paulo - Mirante - SP (A701), disponible en https://mapas.inmet.gov.br, cuyos registros fueron descargados y procesados para esta práctica. La estación cumple con el protocolo de ubicación de estaciones meteorológicas:
 
 <img width="386" height="291" alt="image" src="https://github.com/user-attachments/assets/363ebadf-c3e7-4053-bd33-4b365dc7ffff" />
 
-## Pasos para correr las rutinas
-Acceder al servidor Leftraru y, en la terminal, escribir `module load miniconda`, después `conda activate monet`. Para descargar la práctica escribir en la terminal `git clone https://github.com/adelgadop/Cap_Mon_Calidad_Aire_CR2.git CR2`
+
+
+
+
+
+
 
 
 
