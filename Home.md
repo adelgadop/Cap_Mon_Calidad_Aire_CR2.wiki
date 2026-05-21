@@ -59,9 +59,13 @@ Las recomendaciones del libro *Training materials and best practices for chemica
 3. Seleccionar los métodos de evaluación del modelo, tales como la evaluación espaciotemporal y el programa para facilitar el análisis por parte del investigador.
 
 # Evaluación de las simulaciones meteorológicas para São Paulo
-Antes de evaluar las simulaciones de todas las estaciones con registros disponibles, conviene preguntarse si la estación cumple con los protocolos de instalación de la Organización Meteorológica Mundial (OMM) para su ubicación. En el área de dominio del modelo tenemos la estación del Instituto Meteorológico (INMET), llamada São Paulo - Mirante - SP (A701), disponible en https://mapas.inmet.gov.br:
+Antes de evaluar las simulaciones de todas las estaciones con registros disponibles, conviene preguntarse si la estación cumple con los protocolos de instalación de la Organización Meteorológica Mundial (OMM) para su ubicación. En el área de dominio del modelo tenemos la estación del Instituto Meteorológico (INMET), llamada São Paulo - Mirante - SP (A701), disponible en https://mapas.inmet.gov.br, cuyos registros fueron descargados y procesados para esta práctica. La estación cumple con el protocolo de ubicación de estaciones meteorológicas:
 
 <img width="386" height="291" alt="image" src="https://github.com/user-attachments/assets/363ebadf-c3e7-4053-bd33-4b365dc7ffff" />
+
+## Pasos para correr las rutinas
+Acceder al servidor Leftraru y, en la terminal, escribir `module load miniconda`, después `conda activate monet`. Para descargar la práctica escribir en la terminal `git clone https://github.com/adelgadop/Cap_Mon_Calidad_Aire_CR2.git CR2`
+
 
 
 # Evaluación de las simulaciones químicas generadas por los modelos WRF-Chem y CMAQ.
