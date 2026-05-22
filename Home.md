@@ -51,7 +51,7 @@ Posterior a la configuración espacial del modelo Weather Research and Forecasti
 
 Para el modelo CMAQ, se han corregido las emisiones de MP2.5 del inventario EDGAR-HTAPv3 para São Paulo considerando que el sector transporte contribuye con un 65% frente al sector industrial (10%) en la región metropolitana de São Paulo. A diferencia del procesamiento de emisiones para el modelo WRF-Chem, en CMAQ se consideró una especiación química que incluye isoprenos, benceno y xílenos por sector antrópico. No obstante, siendo este el primer intento de simulación, se recomienda revisar una mejor especiación basada en estudios previos, según el mecanismo disponible en el modelo.
 
-Cabe resaltar que, para ambos modelos, no se incluyeron fuentes de emisión de las quemas, lo cual constituye la principal diferencia respecto de lo observado. Las emisiones asimiladas por el modelo [CMAQv5.5](https://github.com/USEPA/CMAQ) se procesaron con el programa [SMOKE v5.0](https://www.cmascenter.org/smoke/).
+Cabe resaltar que, para ambos modelos, no se incluyeron fuentes de emisión de las quemas, lo cual constituye la principal diferencia respecto de lo observado. Las emisiones asimiladas por el modelo [CMAQv5.5](https://github.com/USEPA/CMAQ) se procesaron con el programa [SMOKE v5.0](https://www.cmascenter.org/smoke/). No obstante, ambos modelos incluyen emisiones biogénicas del modelo MEGAN.
 
 Las recomendaciones del libro *Training materials and best practices for chemical weather/Air quality*, capítulo 9 *Model Evaluation* resaltan lo siguiente para la validación de las simulaciones atmosféricas:
 1. Entender la disponibilidad de las observaciones registradas en el área de estudio.
@@ -104,7 +104,7 @@ Verifique si está en el directorio `CR2` usando el comando `pwd` en la terminal
 conda env create -f environment.yml
 ```
 
-Luego de la instalación, intente activar nuevamente el ambiente escribiendo `conda activate monet`. Avise al instructor si consiguió hacerlo; en la terminal debe aparecer algo semejante a `(monet) [student67@leftraru1 CR2]$ `.
+Luego de la instalación, intente activarlo nuevamente escribiendo `conda activate monet`. Avise al instructor si lo consiguió; en la terminal debe aparecer algo semejante a `(monet) [student67@leftraru1 CR2]$ `.
 
 # Evaluación de las simulaciones meteorológicas para São Paulo
 Antes de evaluar las simulaciones de todas las estaciones con registros disponibles, conviene preguntarse si la estación cumple con los protocolos de instalación de la Organización Meteorológica Mundial (OMM) para su ubicación. En el área de dominio del modelo tenemos la estación del Instituto Meteorológico (INMET), llamada São Paulo - Mirante - SP (A701), disponible en https://mapas.inmet.gov.br, cuyos registros fueron descargados y procesados para esta práctica. La estación cumple con el protocolo de ubicación de estaciones meteorológicas:
@@ -122,7 +122,7 @@ También revise los archivos `met_all` y `met_stats`. Este último incluye las m
 
 <img width="792" height="531" alt="image" src="https://github.com/user-attachments/assets/27320580-733a-4cc5-bf6e-6ee93d9e06b9" />
 
-Al ejecutar la rutina, se habrá creado la figura `metplot.png`; vea más abajo si no la ve en su computador local. También puede verificar si este archivo fue creado escribiendo en la terminal `ll -h ../figs/`. 
+Al ejecutar la rutina, se habrá creado la figura `metplot.png` (ver más abajo). También puede verificar si este archivo fue creado escribiendo en la terminal `ll -h ../figs/`. 
 
 <img width="779" height="680" alt="image" src="https://github.com/user-attachments/assets/9a095bb9-0327-4d51-a662-e1e35efd2c12" />
 
@@ -150,7 +150,7 @@ Si no puede visualizar las series temporales de comparación entre las simulacio
 
 <img width="858" height="500" alt="image" src="https://github.com/user-attachments/assets/b22034aa-c0e0-4232-93ee-acc14c876666" />
 
-Como verá, las simulaciones están subestimadas, sobre todo para el ozono. Como verá, el modelo necesita ser mejorado, por ejemplo, en las condiciones iniciales y de frontera de los datos meteorológicos e ingresar emisiones de las quemas, para lo cual se puede procesar con otras herramientas que escapan de esta práctica y de la experiencia del instructor.
+Observe que las simulaciones están subestimadas, especialmente para el ozono. Es decir, el modelo necesita ser mejorado, por ejemplo, en las condiciones iniciales y de frontera de los datos meteorológicos, e incorporar las emisiones de las quemas, para lo cual se puede procesar con otras herramientas fuera del alcance de esta práctica.
 
 Como parte final, vamos a crear mapas de concentración de PM2.5 (salidas de WRF-Chem) y de ozono superficial (salidas de CMAQ). Antes, en otra ventana, acceda al servidor y edite el archivo `plot_maps.py`, usando el comando `vi plot_maps.py`; luego, apriete `i`, todo ello dentro de la carpeta `CR2/scripts`; para guardar, apriete la tecla `esc` y escriba `:wq`. Primero corra la rutina en la otra ventana con acceso a `ipython` y escriba `%run plot_maps.py`. Una vez finalizado, edite la rutina donde `pol = 'o3'` y `avg = '8h'`.
 
@@ -193,7 +193,7 @@ plotwrf.map(ds, pol=pol, stat= avg , cmap = 'jet', plot_kws=plot_kws,
        savefig=f'../figs/wrfchem_{pol}_aug_sep2024.png')
 ```
 
-Verifiquen si fueron creados los archivos `wrfchem_PM2.5_aug_sep2024.png` y `cmaq_PM2.5_map.png` dentro de la carpeta `CR2/figs/`. Si no puede visualizar, aquí mostramos algo similar:
+Verifiquen si fueron creados los archivos `wrfchem_PM2.5_aug_sep2024.png` y `cmaq_PM2.5_map.png` en la carpeta `CR2/figs/`. Si no puede visualizar, aquí mostramos algo similar:
 
 CMAQ
 <img width="783" height="571" alt="image" src="https://github.com/user-attachments/assets/18665a37-a252-455b-9ec5-9216ec87e147" />
