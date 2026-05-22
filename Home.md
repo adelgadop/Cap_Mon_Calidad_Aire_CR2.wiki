@@ -142,7 +142,7 @@ Las estaciones de calidad del aire de Osasco y Pinheiros (códigos 120 y 99) est
 df.xs(120, level=1).T
 df.xs(99, level=1).T
 ```
-Como verá, las emisiones totales están sobreestimadas o las simulaciones meteorológicas no son consistentes con la realidad. ¿Usted qué opina? Cuéntale al instructor lo que piensa. Compare las métricas con los benchmarks sugeridos por [Emery et al. (2017)](https://www.tandfonline.com/doi/full/10.1080/10962247.2016.1265027):
+Como verá, las emisiones totales están subestimadas o las simulaciones meteorológicas no son consistentes con la realidad. ¿Usted qué opina? Cuéntale al instructor lo que piensa. Compare las métricas con los benchmarks sugeridos por [Emery et al. (2017)](https://www.tandfonline.com/doi/full/10.1080/10962247.2016.1265027):
 
 <img width="923" height="412" alt="image" src="https://github.com/user-attachments/assets/c8207077-3347-4916-af74-1d752808ee32" />
 
