@@ -118,11 +118,39 @@ ipython
 %run plot_met.py
 ```
 
-Se habrá creado la figura `metplot.png`. También revise los archivos `met_all` y `met_stats`. Este último incluye las métricas estadísticas. Revise si los valores de las métricas estadísticas cumplen con los benchmarks sugeridos en la tabla de abajo. 
+También revise los archivos `met_all` y `met_stats`. Este último incluye las métricas estadísticas. Revise si los valores de las métricas estadísticas cumplen con los benchmarks sugeridos en la tabla de abajo. 
 
 <img width="792" height="531" alt="image" src="https://github.com/user-attachments/assets/27320580-733a-4cc5-bf6e-6ee93d9e06b9" />
 
+Al ejecutar la rutina, se habrá creado la figura `metplot.png`; vea más abajo si no la ve en su computador local. También puede verificar si este archivo fue creado escribiendo en la terminal `ll -h ../figs/`. 
+
 <img width="779" height="680" alt="image" src="https://github.com/user-attachments/assets/9a095bb9-0327-4d51-a662-e1e35efd2c12" />
 
+# Evaluación de las simulaciones químicas generadas por los modelos WRF-Chem y CMAQ
+Luego, si ya está ubicado en el directorio `scripts` y en `ipython`, escriba `%run plot_aq_modelos.py`. Luego escriba `obs` (observaciones), `wrf_obs_df`, `cmaq_obs_df` y finalmente `df` que son las estadísticas del desempeño de las primeras simulaciones de los modelos. Si desea ver las estadísticas por contaminante escriba lo siguiente (línea por línea):
 
-# Evaluación de las simulaciones químicas generadas por los modelos WRF-Chem y CMAQ.
+```
+df.xs('o3', level=0).dropna()
+df.xs('pm2_5', level=0).dropna()
+df.xs('no2', level=0).dropna()
+df.xs('co', level=0).dropna()
+```
+
+Las estaciones de calidad del aire de Osasco y Pinheiros (códigos 120 y 99) están ubicadas en áreas urbanas y cerca de vías vehiculares. Si desea ver las estadísticas para estas estaciones, escriba, línea por línea:
+
+```
+df.xs(120, level=1).T
+df.xs(99, level=1).T
+```
+Como verá, las emisiones totales están sobreestimadas o las simulaciones meteorológicas no son consistentes con la realidad. ¿Usted qué opina? Cuéntale al instructor lo que piensa. Compare las métricas con los benchmarks sugeridos por [Emery et al. (2017)](https://www.tandfonline.com/doi/full/10.1080/10962247.2016.1265027):
+
+<img width="923" height="412" alt="image" src="https://github.com/user-attachments/assets/c8207077-3347-4916-af74-1d752808ee32" />
+
+Si no puede visualizar las series temporales de comparación entre las simulaciones y las observaciones, escriba en la terminal `ls ../figs/` y verifique si se creó el archivo `comparar_models.png`. 
+
+<img width="858" height="500" alt="image" src="https://github.com/user-attachments/assets/b22034aa-c0e0-4232-93ee-acc14c876666" />
+
+Como verá, las simulaciones están subestimadas, sobre todo para el ozono. Como verá, el modelo necesita ser mejorado, por ejemplo, en las condiciones iniciales y de frontera de los datos meteorológicos e ingresar emisiones de las quemas, para lo cual se puede procesar con otras herramientas que escapan de esta práctica y de la experiencia del instructor.
+
+Indique por favor al instructor que finalizó la práctica.
+
