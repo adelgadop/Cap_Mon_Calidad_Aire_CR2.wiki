@@ -59,9 +59,7 @@ Las recomendaciones del libro *Training materials and best practices for chemica
 3. Seleccionar los métodos de evaluación del modelo, tales como la evaluación espaciotemporal y el programa para facilitar el análisis por parte del investigador.
 
 ## Pasos para correr las rutinas
-Acceder al servidor Leftraru, por ejemplo, en mi caso `ssh -p 4603 -Y student67@leftraru.nlhpc.cl` (importante la **Y**) y, una vez en la terminal, escribir `module load miniconda`, después `conda activate monet`. Por favor, indicar al instructor si todos han clonado el proyecto en sus computadoras y si ya han activado el ambiente de conda (`conda activate monet`). 
-
-Para descargar la práctica escribir en la terminal (línea por línea):
+Acceder al servidor Leftraru, por ejemplo, en mi caso `ssh -p 4603 -Y student67@leftraru.nlhpc.cl` (importante la **Y**) y para descargar la práctica escribir en la terminal (línea por línea):
 
 ```bash
 git clone https://github.com/adelgadop/Cap_Mon_Calidad_Aire_CR2.git CR2
@@ -100,18 +98,31 @@ scripts
 └── stats.py               -> Rutina de Python para calcular métricas estadísticas
 ```
 
+Verifique si está en el directorio `CR2` usando el comando `pwd` en la terminal; si no es así, por favor, diríjase a él. Escriba también `module load miniconda`, luego `conda activate monet`. Por favor, indiquen al instructor si han clonado el proyecto en sus computadoras y si ya han activado el ambiente de conda (`conda activate monet`). En caso no se pueda activar el ambiente `monet`, escribir lo siguiente en la terminal para instalar el ambiente:
+
+```
+conda env create -f environment.yml
+```
+
+Luego de la instalación, intente activar nuevamente el ambiente escribiendo `conda activate monet`. Avise al instructor si consiguió hacerlo; en la terminal debe aparecer algo semejante a `(monet) [student67@leftraru1 CR2]$ `.
+
 # Evaluación de las simulaciones meteorológicas para São Paulo
 Antes de evaluar las simulaciones de todas las estaciones con registros disponibles, conviene preguntarse si la estación cumple con los protocolos de instalación de la Organización Meteorológica Mundial (OMM) para su ubicación. En el área de dominio del modelo tenemos la estación del Instituto Meteorológico (INMET), llamada São Paulo - Mirante - SP (A701), disponible en https://mapas.inmet.gov.br, cuyos registros fueron descargados y procesados para esta práctica. La estación cumple con el protocolo de ubicación de estaciones meteorológicas:
 
 <img width="386" height="291" alt="image" src="https://github.com/user-attachments/assets/363ebadf-c3e7-4053-bd33-4b365dc7ffff" />
 
+Diríjase al directorio `CR2/scripts`; recuerde que puede usar el comando `cd CR2/scripts` si está en `~` (home). Luego escriba línea por línea lo siguiente:
 
+```bash
+ipython
+%run plot_met.py
+```
 
+Se habrá creado la figura `metplot.png`. También revise los archivos `met_all` y `met_stats`. Este último incluye las métricas estadísticas. Revise si los valores de las métricas estadísticas cumplen con los benchmarks sugeridos en la tabla de abajo. 
 
+<img width="792" height="531" alt="image" src="https://github.com/user-attachments/assets/27320580-733a-4cc5-bf6e-6ee93d9e06b9" />
 
-
-
-
+<img width="779" height="680" alt="image" src="https://github.com/user-attachments/assets/9a095bb9-0327-4d51-a662-e1e35efd2c12" />
 
 
 # Evaluación de las simulaciones químicas generadas por los modelos WRF-Chem y CMAQ.
