@@ -203,3 +203,52 @@ WRF-Chem
 
 Indique por favor al instructor que finalizó la práctica.
 
+# La Yapa (opcional): Crear una figura del dominio del modelo WRF usando `salem`
+Primero, activen su ambiente *monet*, ya saben, usando `conda activate monet`. Luego, instale `salem` en la terminal con `pip install salem`. Para más información, recomiendo revisar la página web de [salem](https://salem.readthedocs.io/en/stable/index.html). Lo que vamos a hacer es crear una figura del dominio del modelo WRF, basada en el `namelist.wps`, que sirve para definir la estructura del modelo y preprocesar la información antes de iniciar las simulaciones. 
+
+Ubíquese en el directorio `scripts` (`cd scripts` si está en el directorio `CR2`) y escriba en la terminal `python map_domain_salem.py`. El resultado será una figura del dominio del modelo, tanto padre como ahijado. Revise el namelist.wps.masp:
+
+```bash
+&share
+ wrf_core = 'ARW',
+ max_dom = 2,
+ start_date = '2024-08-25_00:00:00', '2024-08-25_00:00:00', 
+ end_date   = '2024-09-15_00:00:00', '2024-09-15_00:00:00', 
+ opt_output_from_geogrid_path =  '/home/alejandro/projects/CR2/data/geo',
+ interval_seconds = 21600
+/
+
+&geogrid
+ parent_id         =   1,    1,
+ parent_grid_ratio =   1,    3,
+ i_parent_start    =   1,   20,
+ j_parent_start    =   1,   20,
+ e_we              = 100,  112,
+ e_sn              = 100,  112,
+ geog_data_res = 'default', 'default', 
+ dx = 9000,
+ dy = 9000,
+ map_proj = 'lambert', 
+ ref_lat   = -22.40,
+ ref_lon   = -45.50,
+ truelat1  = -20.00,
+ truelat2  = -30.00,
+ stand_lon = -45.00,
+ geog_data_path = '/home/alejandro/data/geog_v4/'
+/
+
+&ungrib
+ out_format = 'WPS',
+ prefix = 'FNL', 
+/
+
+&metgrid
+ fg_name = 'FNL',      
+ io_form_metgrid = 2,
+ opt_output_from_metgrid_path = '/home/alejandro/projects/CR2/data/met_em/',
+ opt_metgrid_tbl_path         = './metgrid/',
+/
+```
+
+
+
