@@ -152,5 +152,54 @@ Si no puede visualizar las series temporales de comparación entre las simulacio
 
 Como verá, las simulaciones están subestimadas, sobre todo para el ozono. Como verá, el modelo necesita ser mejorado, por ejemplo, en las condiciones iniciales y de frontera de los datos meteorológicos e ingresar emisiones de las quemas, para lo cual se puede procesar con otras herramientas que escapan de esta práctica y de la experiencia del instructor.
 
+Como parte final, vamos a crear mapas de concentración de PM2.5 (salidas de WRF-Chem) y de ozono superficial (salidas de CMAQ). Antes, en otra ventana, acceda al servidor y edite el archivo `plot_maps.py`, usando el comando `vi plot_maps.py`; luego, apriete `i`, todo ello dentro de la carpeta `CR2/scripts`; para guardar, apriete la tecla `esc` y escriba `:wq`. Primero corra la rutina en la otra ventana con acceso a `ipython` y escriba `%run plot_maps.py`. Una vez finalizado, edite la rutina donde `pol = 'o3'` y `avg = '8h'`.
+
+```python
+# Namelists -------------------------------------------------------------------
+pol = 'PM2.5'  # 'o3'
+avg = '24h'    # '8h'
+
+# CMAQ -------------------------------------------------------------------------
+pathdir = '../data/cmaqout/'
+file = 'COMBINE_ACONC_v55_intel_CR2_BASEv01_20240*.nc'
+combine = mio.cmaq.open_mfdataset(pathdir + file)
+
+plot_kws = dict(nqv = 5,
+                exag = 5,
+                vmin = 10,
+                vmax = 40 if pol in ['PM2.5','pm2.5'] else 150,
+                levels = 15,
+                alpha = .6)
+
+plotcmaq.map(combine, stat= avg, pol= pol,
+             set_extent=[-47.1, -46.1, -24.1, -23.1],
+             cmap='jet',
+             plot_kws=plot_kws,
+             shapefiles = [
+                           #'../data/geo_d02_roads.shp/edges.shp',
+                            '../figs/MunRM07.shp'
+                            ],
+             pathsavefile = f'../figs/cmaq_{pol}_map.png')
+
+# WRF-Chem ---------------------------------------------------------------------
+with open("../data/wrfchemout/wrfchemout_join.pkl", "rb") as f:
+    ds = pickle.load(f)
+
+plotwrf.map(ds, pol=pol, stat= avg , cmap = 'jet', plot_kws=plot_kws,
+            shapefiles= [
+                #'../data/geo_d02_roads.shp/edges.shp',
+                         '../figs/MunRM07.shp'],
+       set_extent=[-47.1, -46.1, -24.1, -23.1],
+       savefig=f'../figs/wrfchem_{pol}_aug_sep2024.png')
+```
+
+Verifiquen si fueron creados los archivos `wrfchem_PM2.5_aug_sep2024.png` y `cmaq_PM2.5_map.png` dentro de la carpeta `CR2/figs/`. Si no puede visualizar, aquí mostramos algo similar:
+
+CMAQ
+<img width="783" height="571" alt="image" src="https://github.com/user-attachments/assets/18665a37-a252-455b-9ec5-9216ec87e147" />
+
+WRF-Chem
+<img width="760" height="556" alt="image" src="https://github.com/user-attachments/assets/04cdd5b2-0cc8-4ce2-8c3a-ee36ac300301" />
+
 Indique por favor al instructor que finalizó la práctica.
 
