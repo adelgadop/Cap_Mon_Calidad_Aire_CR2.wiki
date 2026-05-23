@@ -250,5 +250,3 @@ Ubíquese en el directorio `scripts` (`cd scripts` si está en el directorio `CR
 /
 ```
 
-
-
