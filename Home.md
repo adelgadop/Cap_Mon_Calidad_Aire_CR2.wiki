@@ -49,9 +49,9 @@ Posterior a la configuración espacial del modelo Weather Research and Forecasti
 /
 ```
 
-Para el modelo CMAQ, se han corregido las emisiones de MP2.5 del inventario EDGAR-HTAPv3 para São Paulo considerando que el sector transporte contribuye con un 65% frente al sector industrial (10%) en la región metropolitana de São Paulo. A diferencia del procesamiento de emisiones para el modelo WRF-Chem, en CMAQ se consideró una especiación química que incluye isoprenos, benceno y xílenos por sector antrópico. No obstante, siendo este el primer intento de simulación, se recomienda revisar una mejor especiación basada en estudios previos, según el mecanismo disponible en el modelo.
+Para el modelo CMAQ, se han corregido las emisiones de MP2.5 del inventario EDGAR-HTAPv3 para São Paulo considerando que el sector transporte contribuye con un 65% frente al sector industrial (10%) en la región metropolitana de São Paulo. Las emisiones asimiladas por el modelo [CMAQv5.5](https://github.com/USEPA/CMAQ) se procesaron con el programa [SMOKE v5.0](https://www.cmascenter.org/smoke/).  A diferencia del procesamiento de emisiones para el modelo WRF-Chem, en CMAQ se consideró una especiación química que incluye isoprenos, benceno y xílenos por sector antrópico. No obstante, siendo este el primer intento de simulación, se recomienda revisar una mejor especiación basada en estudios previos, según el mecanismo disponible en el modelo.
 
-Cabe resaltar que, para ambos modelos, no se incluyeron fuentes de emisión de las quemas, lo cual constituye la principal diferencia respecto de lo observado. Las emisiones asimiladas por el modelo [CMAQv5.5](https://github.com/USEPA/CMAQ) se procesaron con el programa [SMOKE v5.0](https://www.cmascenter.org/smoke/). No obstante, ambos modelos incluyen emisiones biogénicas del modelo MEGAN.
+Cabe resaltar que, para ambos modelos, no se incluyeron fuentes de emisión de las quemas, lo cual constituye la principal diferencia respecto de lo observado. No obstante, ambos modelos incluyen emisiones biogénicas del modelo MEGAN. 
 
 Las recomendaciones del libro *Training materials and best practices for chemical weather/Air quality*, capítulo 9 *Model Evaluation* resaltan lo siguiente para la validación de las simulaciones atmosféricas:
 1. Entender la disponibilidad de las observaciones registradas en el área de estudio.
