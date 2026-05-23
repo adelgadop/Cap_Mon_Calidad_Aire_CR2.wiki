@@ -4,7 +4,9 @@ Este es el contexto de São Paulo (San Pablo), Brasil. Tanto meteorológicas com
 <img width="550" height="400" alt="image" src="https://github.com/user-attachments/assets/c2a54ef2-b16f-4f40-ada8-3fce1561a052" />
 <img width="550" height="400" alt="image" src="https://github.com/user-attachments/assets/461e7f9b-aa85-47cb-b362-3808a2d021a5" />
 
-Las concentraciones registradas en las estaciones superaron los estándares de calidad del aire recomendados por la Organización Mundial de la Salud. Dado que este escenario no se había estudiado antes, se empezaron a procesar primero las emisiones sectoriales, excepto las generadas por las quemas. Por ello, probablemente observará simulaciones subestimadas de los contaminantes.
+Las concentraciones registradas en las estaciones superaron los estándares de calidad del aire recomendados por la Organización Mundial de la Salud. Por lo tanto, la salud de las personas se ve bastante afectada por la exposición a la contaminación del aire. 
+
+Dado que este escenario no se había estudiado antes, se empezaron a procesar primero las emisiones sectoriales, excepto las generadas por las quemas. Por ello, probablemente observará simulaciones subestimadas de los contaminantes.
 
 ## Emisiones atmosféricas
 Posterior a la configuración espacial del modelo Weather Research and Forecasting (WRF), se crearon los archivos de emisiones mediante el programa `anthro_emiss`, disponible en [WRF-Chem-Preprocessing-Tools](https://github.com/NCAR/WRF-Chem-Preprocessing-Tools/tree/main). Este programa procesó los archivos de emisiones en formato netCDF del inventario global [EDGAR-HTAPv3](https://edgar.jrc.ec.europa.eu/dataset_htap_v3), el cual cubre las emisiones por sectores antrópicos: navíos, aviación, energía, industria, transporte, residencial, residuos y agricultura. El programa requiere un *namelist* [anthro_emiss_CR2.mozcart.inp](https://github.com/adelgadop/Cap_Mon_Calidad_Aire_CR2/blob/main/namelists/anthro_emiss_CR2.mozcart.inp) para extraer la información y adecuarla a la estructura del modelo WRF-Chem y del mecanismo químico (MOZART-GOCART).
